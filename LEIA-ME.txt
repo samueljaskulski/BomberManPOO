@@ -1,0 +1,29 @@
+BOMBERMAN POO - Trabalho Final (Java + Swing)
+
+NETBEANS
+  File > Open Project... > selecione a pasta BombermanPOO (ícone de projeto Maven) > Run (F6).
+  Requer JDK 11 ou superior (testado com 21). Classe principal: Main.
+  Os arquivos mapas/, ranking.txt e savegame.txt são criados na pasta do projeto.
+
+SEM IDE (JDK instalado)
+  javac -encoding UTF-8 -d out src/main/java/*.java
+  cp -r src/main/resources/* out/     (ícones; no Windows: xcopy /E src\main\resources out)
+  java -cp out Main
+
+ÍCONES
+  src/main/resources/img/*.png (um por peça: chão, parede, tijolo, bomba, fogo, jogador, inimigos, power-ups, porta).
+  O tabuleiro é uma grade de JLabel com ImageIcon (classes PainelTabuleiro e Icones).
+
+CONTROLES
+  WASD ou setas: mover | ESPAÇO ou B: plantar bomba
+  Botões: Pausar/Continuar, Dica (3 por jogo), DEBUG (revela o que está sob os caixotes), Sair
+
+ONDE ESTÃO OS CONCEITOS
+  Herança: Entidade > Bloco/Item/Inimigo/Bomba/Personagem; PowerUp > PowerUpRaio/PowerUpBomba
+  Polimorfismo: Inimigo.agir() (Comum/Rastreador/Sabotador), Item.aplicar(), IDestrutivel.sofrerExplosao()
+  Interfaces: IDestrutivel, OuvinteJogo (modelo x tela), Runnable
+  Composição: Tabuleiro contém blocos, itens, inimigos, bombas e o Personagem
+  Encapsulamento: atributos privados com getters; regras só em Tabuleiro
+  Threads: uma por inimigo, uma por bomba, uma para apagar o fogo (synchronized no Tabuleiro)
+  Exceções: MovimentoInvalidoException, LimiteDeBombasAtingidoException, ArquivoJogoException
+  Arquivos: mapas/*.txt (mapa), ranking.txt (Top 10), savegame.txt (jogo salvo)
